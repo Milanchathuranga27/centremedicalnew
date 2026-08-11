@@ -23,8 +23,8 @@ export default function SectionHead({
     <Reveal
       variant="fade"
       className={cx(
-        "max-w-[640px]",
-        align === "center" && "mx-auto text-center",
+        "mx-auto max-w-[640px] text-center",
+        align === "left" && "lg:mx-0 lg:text-left",
         className,
       )}
     >

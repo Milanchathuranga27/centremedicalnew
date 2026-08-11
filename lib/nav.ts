@@ -27,6 +27,7 @@ export const routes = {
 export const serviceHref = (slug: string) => `/services/${slug}`;
 
 export const primaryNav = [
+  { label: "Home", href: routes.home },
   { label: "Services", href: routes.services },
   { label: "Our Doctors", href: routes.doctors },
   { label: "About", href: routes.about },

@@ -45,12 +45,16 @@ export default function AboutBento() {
           </Reveal>
 
           {/* copy */}
-          <Reveal variant="right" delay={70}>
+          <Reveal
+            variant="right"
+            delay={70}
+            className="text-center lg:text-left"
+          >
             <p className="eyebrow mb-4">About our centre</p>
             <h2 className="mb-5 text-[clamp(1.9rem,3vw,2.6rem)]">
               Everything your family needs, under one roof.
             </h2>
-            <p className="max-w-[62ch] text-[1.05rem] leading-[1.75] text-ink-2">
+            <p className="mx-auto max-w-[62ch] text-[1.05rem] leading-[1.75] text-ink-2 lg:mx-0">
               The doctors and allied health professionals at {practice.name}{" "}
               share one passion: excellence. We provide personalised,
               professional care across a wide range of medical and support
@@ -60,11 +64,14 @@ export default function AboutBento() {
 
             <ul className="mt-8 space-y-4">
               {points.map((p) => (
-                <li key={p} className="flex items-start gap-3.5">
+                <li
+                  key={p}
+                  className="flex items-start justify-center gap-3.5 text-left lg:justify-start"
+                >
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
                     <Check className="size-3.5" strokeWidth={3} />
                   </span>
-                  <span className="text-[0.98rem] leading-[1.6] text-ink-2">
+                  <span className="max-w-[46ch] text-[0.98rem] leading-[1.6] text-ink-2">
                     {p}
                   </span>
                 </li>

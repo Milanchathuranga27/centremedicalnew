@@ -18,10 +18,12 @@ export default function HoursBillingCall() {
           {/* hours */}
           <Reveal variant="up">
             <div className="card card-hover flex h-full flex-col p-7">
-              <span className="mb-5 flex size-12 items-center justify-center rounded-[14px] bg-primary-100 text-primary-700">
+              <span className="mx-auto mb-5 flex size-12 items-center justify-center rounded-[14px] bg-primary-100 text-primary-700 lg:mx-0">
                 <CalendarClock className="size-6" />
               </span>
-              <h3 className="mb-5 text-[1.15rem]">Opening hours</h3>
+              <h3 className="mb-5 text-center text-[1.15rem] lg:text-left">
+                Opening hours
+              </h3>
               <dl className="mb-5">
                 {hours.map((h) => (
                   <div
@@ -38,7 +40,7 @@ export default function HoursBillingCall() {
                 {hoursCaveat}
               </p>
 
-              <div className="mt-auto border-t border-gray-100 pt-5">
+              <div className="mt-auto border-t border-gray-100 pt-5 text-center lg:text-left">
                 <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-ink-3 uppercase">
                   Closed? After hours
                 </p>
@@ -61,10 +63,12 @@ export default function HoursBillingCall() {
           {/* billing */}
           <Reveal variant="up" delay={70}>
             <div className="card card-hover h-full p-7">
-              <span className="mb-5 flex size-12 items-center justify-center rounded-[14px] bg-green-100 text-green">
+              <span className="mx-auto mb-5 flex size-12 items-center justify-center rounded-[14px] bg-green-100 text-green lg:mx-0">
                 <CreditCard className="size-6" />
               </span>
-              <h3 className="mb-3 text-[1.15rem]">Fees &amp; bulk billing</h3>
+              <h3 className="mb-3 text-center text-[1.15rem] lg:text-left">
+                Fees &amp; bulk billing
+              </h3>
               <ul className="mb-5 flex flex-col gap-2.5 text-[0.9rem] leading-[1.6] text-ink-2">
                 <li>
                   Our GPs and most allied health services{" "}
@@ -89,10 +93,10 @@ export default function HoursBillingCall() {
                   tell the doctor at the consultation.
                 </li>
               </ul>
-              <p className="mb-2 text-[0.78rem] font-bold tracking-[0.08em] text-ink-3 uppercase">
+              <p className="mb-2 text-center text-[0.78rem] font-bold tracking-[0.08em] text-ink-3 uppercase lg:text-left">
                 We accept
               </p>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
                 {paymentMethods.map((p) => (
                   <li
                     key={p}
@@ -113,7 +117,7 @@ export default function HoursBillingCall() {
                 data-parallax="0.05"
                 className="pointer-events-none absolute -right-16 -bottom-16 size-60 rounded-full bg-primary opacity-35 blur-[60px]"
               />
-              <div className="relative flex h-full flex-col">
+              <div className="relative flex h-full flex-col items-center text-center lg:items-start lg:text-left">
                 <span className="mb-5 flex size-12 items-center justify-center rounded-[14px] bg-white/12 text-white ring-1 ring-white/25">
                   <Phone className="size-6" />
                 </span>
@@ -130,24 +134,24 @@ export default function HoursBillingCall() {
                 >
                   {practice.phone}
                 </a>
-                <ul className="mb-6 flex flex-col gap-2.5 text-[0.88rem] leading-[1.5] text-white/75">
-                  <li className="flex gap-2.5">
+                <ul className="mb-6 flex w-full flex-col gap-2.5 text-[0.88rem] leading-[1.5] text-white/75">
+                  <li className="flex justify-center gap-2.5 text-left lg:justify-start">
                     <span aria-hidden className="text-glow-sky">·</span>
                     Walk-ins are welcome — booking ahead just keeps your wait
                     short.
                   </li>
-                  <li className="flex gap-2.5">
+                  <li className="flex justify-center gap-2.5 text-left lg:justify-start">
                     <span aria-hidden className="text-glow-sky">·</span>
                     Prescriptions and referrals need a consultation; we can’t
                     issue them over the phone.
                   </li>
-                  <li className="flex gap-2.5">
+                  <li className="flex justify-center gap-2.5 text-left lg:justify-start">
                     <span aria-hidden className="text-glow-sky">·</span>
                     Please let us know in advance if you need to cancel, so the
                     slot can go to someone else.
                   </li>
                 </ul>
-                <p className="mt-auto border-t border-white/15 pt-4 text-[0.8rem] text-white/60">
+                <p className="mt-auto w-full border-t border-white/15 pt-4 text-[0.8rem] text-white/60">
                   Fax {practice.fax} · In an emergency, call 000.
                 </p>
               </div>

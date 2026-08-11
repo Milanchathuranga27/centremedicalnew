@@ -88,7 +88,7 @@ export default function Hero() {
               slide === 0 && "scale-100",
             )}
           />
-          <div className="absolute inset-0 bg-linear-to-b from-secondary-700/85 via-secondary-700/15 to-secondary-700/55 lg:bg-linear-to-r lg:from-secondary-700/90 lg:via-secondary-700/25 lg:to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-secondary-700/70 via-secondary-700/10 to-secondary-700/80 lg:bg-linear-to-r lg:from-secondary-700/90 lg:via-secondary-700/25 lg:to-transparent" />
         </div>
 
         <div className="relative z-1 flex grow flex-col justify-start lg:justify-end">
@@ -106,7 +106,7 @@ export default function Hero() {
             )}
           >
             {/* copy */}
-            <div className="hero-stagger lg:mb-4">
+            <div className="hero-stagger text-center lg:mb-4 lg:text-left">
               <h1 className="mb-5 text-[clamp(2.3rem,4.3vw,3.6rem)] text-white">
                 Book an appointment,{" "}
                 <em className="bg-linear-to-r from-glow-sky to-glow-ice bg-clip-text not-italic text-transparent">
@@ -114,12 +114,12 @@ export default function Hero() {
                 </em>
                 .
               </h1>
-              <p className="mb-8 max-w-[430px] text-[1.08rem] leading-[1.7] text-white/80">
+              <p className="mx-auto mb-8 max-w-[430px] text-[1.08rem] leading-[1.7] text-white/80 lg:mx-0">
                 Bulk billed GP and allied health care in {practice.suburb} — book
                 online in about a minute, or call reception. Walk-ins welcome.
               </p>
 
-              <div className="mb-7 flex items-center gap-3 sm:gap-3.5 lg:mb-9">
+              <div className="mb-7 flex items-center justify-center gap-3 sm:gap-3.5 lg:mb-9 lg:justify-start">
                 <Link
                   href={routes.book}
                   className="btn btn-primary flex-1 px-4 text-[0.88rem] sm:flex-none sm:px-7 sm:text-[0.95rem]"
@@ -136,7 +136,7 @@ export default function Hero() {
                 </a>
               </div>
 
-              <ul className="flex flex-wrap gap-2 sm:gap-2.5">
+              <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5 lg:justify-start">
                 {chips.map((c, i) => (
                   <li
                     key={c.label}
@@ -162,27 +162,27 @@ export default function Hero() {
             aria-label="1 of 2 — Care for every generation"
             inert={slide !== 0}
             className={cx(
-              "absolute inset-0 flex items-start transition-all duration-700 ease-entrance lg:items-center",
+              "absolute inset-x-0 top-0 flex h-[clamp(640px,177.78vw,900px)] items-end transition-all duration-700 ease-entrance lg:inset-0 lg:h-auto lg:items-center",
               slide === 0
                 ? "opacity-100"
                 : "translate-x-6 opacity-0 motion-reduce:translate-x-0",
             )}
           >
-            <div className="container-x pt-28 pb-22 lg:pt-21 lg:pb-14">
-              <h2 className="mb-5 max-w-[620px] text-[clamp(2.3rem,4.3vw,3.6rem)] leading-[1.12] font-bold tracking-[-0.02em] text-white">
+            <div className="container-x pt-10 pb-[calc(4rem+env(safe-area-inset-bottom))] text-center lg:pt-21 lg:pb-14 lg:text-left">
+              <h2 className="mx-auto mb-5 max-w-[620px] text-[clamp(2.3rem,4.3vw,3.6rem)] leading-[1.12] font-bold tracking-[-0.02em] text-white lg:mx-0">
                 Care for{" "}
                 <em className="bg-linear-to-r from-glow-sky to-glow-ice bg-clip-text not-italic text-transparent">
                   every generation
                 </em>{" "}
                 of your family.
               </h2>
-              <p className="mb-8 max-w-[420px] text-[1.02rem] leading-[1.7] text-white/85">
+              <p className="mx-auto mb-8 max-w-[420px] text-[1.02rem] leading-[1.7] text-white/85 lg:mx-0">
                 Childhood immunisations, women&rsquo;s and men&rsquo;s health,
                 antenatal care and chronic disease management — one practice
                 that knows all of you.
               </p>
 
-              <div className="flex items-center gap-3 sm:gap-3.5">
+              <div className="flex items-center justify-center gap-3 sm:gap-3.5 lg:justify-start">
                 <Link
                   href={routes.book}
                   className="btn btn-primary flex-1 px-4 text-[0.88rem] sm:flex-none sm:px-7 sm:text-[0.95rem]"

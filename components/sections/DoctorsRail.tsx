@@ -38,7 +38,10 @@ export default function DoctorsRail() {
     <section id="doctors" className="section-pad bg-gray-50">
       <div className="container-x">
         <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal variant="fade" className="max-w-[640px]">
+          <Reveal
+            variant="fade"
+            className="mx-auto max-w-[640px] text-center lg:mx-0 lg:text-left"
+          >
             <p className="eyebrow mb-4">Meet the team</p>
             <h2 className="mb-4 text-[clamp(1.9rem,3vw,2.6rem)]">
               Doctors who listen first
@@ -50,7 +53,7 @@ export default function DoctorsRail() {
           </Reveal>
 
           <Reveal variant="fade" delay={70}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3 lg:justify-start">
               <button
                 type="button"
                 onClick={() => scrollBy(-1)}
@@ -110,7 +113,7 @@ export default function DoctorsRail() {
                       General Practice
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col items-center p-5 text-center lg:items-start lg:text-left">
                     <h3 className="mb-1 text-[1.02rem]">{d.name}</h3>
                     <p className="mb-2 text-[0.8rem] text-ink-3">{d.quals}</p>
                     <p className="mb-5 text-[0.84rem] font-semibold text-primary-700">

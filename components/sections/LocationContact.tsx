@@ -66,10 +66,12 @@ export default function LocationContact() {
 
             {/* info */}
             <div className="bg-white p-7 lg:p-11">
-              <h3 className="mb-6 text-[1.5rem]">Contact &amp; hours</h3>
+              <h3 className="mb-6 text-center text-[1.5rem] lg:text-left">
+                Contact &amp; hours
+              </h3>
 
               <ul className="mb-7 flex flex-col gap-3.5">
-                <li className="flex items-center gap-3">
+                <li className="flex items-center justify-center gap-3 lg:justify-start">
                   <span className="flex size-9.5 shrink-0 items-center justify-center rounded-[11px] bg-primary-100 text-primary-700">
                     <Phone className="size-4.5" />
                   </span>
@@ -80,7 +82,7 @@ export default function LocationContact() {
                     {practice.phone}
                   </a>
                 </li>
-                <li className="flex items-center gap-3">
+                <li className="flex items-center justify-center gap-3 lg:justify-start">
                   <span className="flex size-9.5 shrink-0 items-center justify-center rounded-[11px] bg-gray-100 text-ink-2">
                     <Printer className="size-4.5" />
                   </span>
@@ -88,7 +90,7 @@ export default function LocationContact() {
                     Fax {practice.fax}
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start justify-center gap-3 text-left lg:justify-start">
                   <span className="flex size-9.5 shrink-0 items-center justify-center rounded-[11px] bg-gray-100 text-ink-2">
                     <Mail className="size-4.5" />
                   </span>
@@ -104,11 +106,11 @@ export default function LocationContact() {
                     </span>
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start justify-center gap-3 text-left lg:justify-start">
                   <span className="flex size-9.5 shrink-0 items-center justify-center rounded-[11px] bg-gray-100 text-ink-2">
                     <Car className="size-4.5" />
                   </span>
-                  <span className="text-[0.9rem] leading-[1.55] text-ink-2">
+                  <span className="max-w-[38ch] text-[0.9rem] leading-[1.55] text-ink-2">
                     Parking is available at the shopping centre, with bus stops
                     on James Cook Drive.
                   </span>
@@ -128,7 +130,7 @@ export default function LocationContact() {
               </dl>
               <p className="mb-7 text-[0.78rem] text-ink-3">{hoursCaveat}</p>
 
-              <div className="mb-6 flex flex-wrap gap-3">
+              <div className="mb-6 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <Link href={routes.book} className="btn btn-primary">
                   Book appointment
                 </Link>

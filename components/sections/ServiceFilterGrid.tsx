@@ -64,9 +64,9 @@ export default function ServiceFilterGrid() {
             <Reveal variant="scale" delay={(i % 3) * 70} className="h-full">
               <Link
                 href={serviceHref(s.slug)}
-                className="card card-hover group flex h-full flex-col p-6 lg:p-7"
+                className="card card-hover group flex h-full flex-col items-center p-6 text-center lg:items-start lg:p-7 lg:text-left"
               >
-                <div className="mb-5 flex items-center justify-between gap-3">
+                <div className="mb-5 flex w-full items-center justify-center gap-3 lg:justify-between">
                   <span
                     className={cx(
                       "flex size-13 items-center justify-center rounded-[15px] transition-transform duration-400 ease-entrance group-hover:scale-108 group-hover:-rotate-4",
@@ -85,7 +85,7 @@ export default function ServiceFilterGrid() {
                   {s.blurb}
                 </p>
 
-                <ul className="mb-6 flex flex-1 flex-wrap content-start gap-1.5">
+                <ul className="mb-6 flex flex-1 flex-wrap content-start justify-center gap-1.5 lg:justify-start">
                   {s.treats.items.slice(0, 3).map((t) => (
                     <li
                       key={t}

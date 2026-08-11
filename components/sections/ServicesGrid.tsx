@@ -24,7 +24,7 @@ export default function ServicesGrid() {
               <Reveal variant="scale" delay={(i % 4) * 70} className="h-full">
                 <Link
                   href={serviceHref(s.slug)}
-                  className="card card-hover group flex h-full flex-col p-6 lg:p-7"
+                  className="card card-hover group flex h-full flex-col items-center p-6 text-center lg:items-start lg:p-7 lg:text-left"
                 >
                   <span
                     className={cx(
