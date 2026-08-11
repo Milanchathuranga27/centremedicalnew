@@ -1,26 +1,523 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   DESIGN TOKENS  (CLAUDE.md §4)
+   Never hardcode hex in components — use these tokens.
+   ============================================================ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* brand */
+  --color-primary: #02b3ff;
+  --color-primary-600: #019fe0;
+  --color-primary-700: #0182b8;
+  --color-primary-100: #e3f7ff;
+  --color-primary-50: #f3fbff;
+  --color-secondary: #0b7186;
+  --color-secondary-600: #095a6b;
+  --color-secondary-700: #07434f;
+  --color-secondary-100: #e4f2f4;
+  --color-secondary-50: #f2f9fa;
+
+  /* accents — colour-code service / feature cards */
+  --color-green: #16a34a;
+  --color-green-100: #e7f6ec;
+  --color-orange: #f2760c;
+  --color-orange-100: #fdecdc;
+  --color-rose: #e11d5e;
+  --color-rose-100: #fce4ec;
+  --color-purple: #7c3aed;
+  --color-purple-100: #efe6fd;
+  --color-indigo: #4f46e5;
+  --color-indigo-100: #e8e7fc;
+  --color-amber: #b45309;
+  --color-amber-100: #fbf0dd;
+  --color-teal: #0d9488;
+  --color-teal-100: #ddf3f1;
+
+  /* ink & neutrals */
+  --color-ink: #0d1b22;
+  --color-ink-2: #4a5d66;
+  --color-ink-3: #84949b;
+  --color-gray-50: #fafbfc;
+  --color-gray-100: #f2f5f6;
+  --color-gray-200: #e5eaec;
+  --color-gray-300: #d2dadd;
+
+  /* glow accents used inside gradient panels */
+  --color-glow-mint: #3ee0c4;
+  --color-glow-sky: #7fe2ff;
+  --color-glow-ice: #bdebff;
+
+  /* shape */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+
+  /* elevation */
+  --shadow-xs: 0 1px 2px rgba(13, 27, 34, 0.05);
+  --shadow-sm: 0 2px 8px rgba(13, 27, 34, 0.06);
+  --shadow-md: 0 12px 28px -10px rgba(13, 27, 34, 0.16);
+  --shadow-lg: 0 30px 60px -20px rgba(13, 27, 34, 0.22);
+
+  /* motion */
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-floaty: floaty 6s ease-in-out infinite;
+  --animate-floaty-slow: floaty 3.5s ease-in-out infinite;
+  --animate-soft-pulse: soft-pulse 1.6s ease-in-out infinite;
+  --animate-ping-ring: ping-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fill-x: fill-x 3s linear forwards;
+  /* hero slider dot progress — must match SLIDE_MS in Hero.tsx */
+  --animate-fill-hero: fill-x 7s linear forwards;
+
+  /* breakpoints — CLAUDE.md §4: 640 / 768 / 960 / 1200 */
+  --breakpoint-lg: 60rem;
+  --breakpoint-xl: 75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* colour-shifting gradient ground: two tinted layers cross-fading on
+   different periods, so the blend never repeats the same way twice */
+@keyframes aurora-a {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@keyframes aurora-b {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  45% {
+    opacity: 0.08;
+  }
+}
+/* slow drift for the blurred blobs — translate/opacity only, so a big
+   blurred layer never has to re-rasterise */
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--blob-o);
+  }
+  50% {
+    transform: translate3d(4%, -7%, 0);
+    opacity: calc(var(--blob-o) * 1.4);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-primary-100);
+    color: var(--color-secondary-700);
+  }
+}
+
+/* ============================================================
+   COMPONENT CLASSES — repeated compounds only (CLAUDE.md §5)
+   ============================================================ */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 24px;
+    }
+  }
+
+  .section-pad {
+    padding-block: 56px;
+  }
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-block: 72px;
+    }
+  }
+  @media (min-width: 960px) {
+    .section-pad {
+      padding-block: 100px;
+    }
+  }
+
+  /* ---- buttons ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform 0.35s var(--ease-entrance),
+      box-shadow 0.35s var(--ease-entrance),
+      background-color 0.3s var(--ease-hover),
+      border-color 0.3s var(--ease-hover),
+      color 0.3s var(--ease-hover);
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+  }
+  .btn .btn-arrow {
+    transition: transform 0.3s var(--ease-hover);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 10px 24px -8px rgba(2, 179, 255, 0.55);
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-600);
+    box-shadow: 0 16px 32px -8px rgba(2, 179, 255, 0.6);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-gray-300);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary-700);
+    background: var(--color-secondary-50);
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--color-secondary-700);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+  }
+  .btn-white:hover {
+    box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(6px);
+  }
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+
+  /* ---- cards ---- */
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    transition:
+      transform 0.4s var(--ease-entrance),
+      box-shadow 0.4s var(--ease-entrance),
+      border-color 0.4s var(--ease-hover);
+  }
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+  }
+
+  /* ---- glass chip over a gradient ground ---- */
+  .glass-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 8px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* ---- eyebrow ---- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ---- hero copy entrance, staggered ---- */
+  .hero-stagger > * {
+    animation: hero-in 0.8s var(--ease-entrance) both;
+  }
+  .hero-stagger > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .hero-stagger > *:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .hero-stagger > *:nth-child(3) {
+    animation-delay: 0.25s;
+  }
+  .hero-stagger > *:nth-child(4) {
+    animation-delay: 0.35s;
+  }
+  .hero-stagger > *:nth-child(5) {
+    animation-delay: 0.45s;
+  }
+
+  /* ---- decorative gradient ground ---- */
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(180deg, transparent, black 28%, black 72%, transparent);
+  }
+
+  /* ---- animated colour-changing gradient ground ----
+     stacked over a static base gradient; the static `opacity` here is what
+     reduced-motion renders once the animation is neutralised */
+  .aurora {
+    position: absolute;
+    inset: 0;
+  }
+  .aurora-a {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-primary-700),
+      var(--color-secondary-700) 55%,
+      var(--color-secondary)
+    );
+    opacity: 0.5;
+    animation: aurora-a 17s ease-in-out infinite;
+  }
+  .aurora-b {
+    background-image: linear-gradient(
+      300deg,
+      var(--color-secondary),
+      var(--color-primary-700) 48%,
+      var(--color-secondary-600)
+    );
+    opacity: 0.35;
+    animation: aurora-b 23s ease-in-out infinite;
+  }
+
+  .blob-drift {
+    animation: blob-drift 15s ease-in-out infinite;
+  }
+
+  /* ---- animated underline link ---- */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s var(--ease-entrance);
+  }
+  .link-underline:hover::after,
+  .link-underline[data-active="true"]::after {
+    width: 100%;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 300;
+    background: #fff;
+    color: var(--color-secondary-700);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    transition: top 0.25s var(--ease-entrance);
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL  (CLAUDE.md §4 motion #1)
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.7s var(--ease-entrance),
+    transform 0.7s var(--ease-entrance);
+  will-change: opacity, transform;
+}
+[data-reveal="up"] {
+  transform: translateY(28px);
+}
+[data-reveal="left"] {
+  transform: translateX(-32px);
+}
+[data-reveal="right"] {
+  transform: translateX(32px);
+}
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+[data-reveal].in-view {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ============================================================
+   REDUCED MOTION — kills every behaviour above (CLAUDE.md §4 #9)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+  .btn:hover,
+  .card-hover:hover {
+    transform: none;
+  }
 }
